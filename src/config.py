@@ -59,6 +59,9 @@ IS_LINUX = SYSTEM == "Linux"
 
 # ================= API URLs =================
 TEMPIK_BASE = os.getenv("TEMPIK_BASE", _cfg("api", "tempmail_base", default="https://tempik.example.com/api"))
+YYDS_BASE = os.getenv("YYDS_BASE", _cfg("api", "yyds_base", default="https://maliapi.215.im/v1"))
+YYDS_API_KEY = os.getenv("YYDS_API_KEY", _cfg("api", "yyds_api_key", default="")).strip()
+YYDS_DOMAIN = os.getenv("YYDS_DOMAIN", _cfg("api", "yyds_domain", default="valerius.biz.id"))
 QODER_BASE = _cfg("api", "qoder_base", default="https://qoder.com")
 QODER_OPENAPI = _cfg("api", "qoder_openapi", default="https://openapi.qoder.sh")
 

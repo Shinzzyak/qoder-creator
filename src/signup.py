@@ -14,7 +14,8 @@ from rich.text import Text
 
 from .config import QODER_BASE, ACCOUNTS_FILE
 from .utils import write_log, generate_password, save_jsonl
-from .tempmail import TempikClient
+from .yyds_mail import YYDSClient
+from .claim import ClaimManager
 from .proxy import ProxyPool
 from .stealth import create_stealth_context, launch_stealth_browser
 from .captcha import solve_slider_local
@@ -51,7 +52,7 @@ class SignupManager:
         # Step 1: Get temp email
         c.print(f"\n[bold cyan]Account #{idx}[/]")
         c.print("  :mailbox: Getting temp email...")
-        tempmail = TempikClient()
+        tempmail = YYDSClient()
         email = tempmail.create_inbox()
         password = generate_password()
 
@@ -194,6 +195,16 @@ class SignupManager:
                 else:
                     c.print(f"  :x: [yellow]PAT invalid: {pat_response.get('status')}[/]")
 
+                # Step 10b: Auto-claim gratis (qwen38_800, qwen38_2000, dst)
+                claim_results = []
+                if pat_valid and pat_token:
+                    c.print("  :gift: Auto-claiming free activities...")
+                    cm = ClaimManager(pat_token)
+                    claim_results = cm.claim_all()
+                    for cr in claim_results:
+                        st = cr.get("status", "?")
+                        c.print(f"    [dim]{cr.get('activityId')}: {st}[/]")
+
                 await context.close()
                 await browser.close()
 
@@ -204,6 +215,7 @@ class SignupManager:
                     "pat_token": pat_token,
                     "pat_valid": pat_valid,
                     "pat_response": pat_response,
+                    "claims": claim_results,
                     "url": current_url,
                     "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 }

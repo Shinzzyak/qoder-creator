@@ -3,10 +3,15 @@
 # config.toml is gitignored — never commit real credentials.
 
 [api]
-# Tempik — disposable email API
+# Tempik — disposable email API (legacy, pakai YYDS kalau set)
 # Self-host: https://github.com/hirotomasato/tempik
 # Or use the public instance below
 tempmail_base = "https://tempik.example.com/api"
+
+# YYDS — self-hosted temp mail (disarankan, domain verified sendiri)
+yyds_base = "https://maliapi.215.im/v1"
+yyds_api_key = ""   # atau env YYDS_API_KEY
+yyds_domain = "valerius.biz.id"
 
 # Qoder endpoints
 qoder_base = "https://qoder.com"
